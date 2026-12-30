@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shepherd Creative — Websites that turn visitors into enquiries</title>
+<meta name="description" content="Shepherd Creative designs and builds websites, Shopify stores and CRM systems for founders, coaches and consultants. Demo of TensorPass AI Connect integrated into a real service site.">
+<meta property="og:title" content="Shepherd Creative">
+<meta property="og:description" content="Website design and development, brand design, and CRM systems. Ask the AI assistant anything about the services.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#121212; --panel-2:#171512; --ink:#ffffff;
+    --muted:#c9c2b4; --gold:#c9a227; --gold-bright:#e6c65a;
+    --border:#2b2718; --radius:18px;
+    /* TensorPass AI Connect theming tokens (documented --aic-* set) */
+    --aic-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --aic-ink:#ffffff;
+    --aic-surface:#141310;
+    --aic-border:#3a3320;
+    --aic-accent:#c9a227;
+    --aic-accent-ink:#0a0a0a;
+  }
+  [data-aic-theme="dark"]{
+    --aic-ink:#ffffff; --aic-surface:#141310; --aic-border:#3a3320;
+    --aic-accent:#c9a227; --aic-accent-ink:#0a0a0a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+  a{color:var(--gold-bright)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{font-weight:800;letter-spacing:.04em;font-size:1.05rem;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--gold)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:26px;font-size:.95rem;transition:color .4s}
+  nav a:hover{color:var(--gold-bright)}
+  .btn{display:inline-block;background:var(--gold);color:#0a0a0a;font-weight:700;
+    padding:14px 28px;border-radius:999px;text-decoration:none;transition:background .4s,transform .4s}
+  .btn:hover{background:var(--gold-bright);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--gold-bright);border:1px solid var(--gold)}
+  .btn.ghost:hover{background:rgba(201,162,39,.12)}
+  section{padding:96px 0}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;font-weight:700}
+  h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08;margin:16px 0 20px}
+  h1 em{color:var(--gold);font-style:normal}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:12px 0 16px}
+  .lead{color:var(--muted);font-size:1.15rem;max-width:640px}
+  .hero{padding:110px 0 90px;background:radial-gradient(900px 480px at 80% -10%,rgba(201,162,39,.16),transparent 60%)}
+  .hero .actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px;transition:border-color .4s,transform .4s}
+  .card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .card h3{margin:0 0 10px;font-size:1.2rem}
+  .card p{color:var(--muted);margin:0}
+  .card .tag{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .work .card a{font-weight:700;text-decoration:none}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:44px;counter-reset:step}
+  .step{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);
+    color:var(--gold);font-weight:800;font-size:1.4rem;display:block;margin-bottom:12px}
+  .step p{color:var(--muted);margin:0}
+  .ai-band{background:linear-gradient(135deg,#171410,#0f0e0b);border:1px solid var(--border);
+    border-radius:24px;padding:48px}
+  .ai-band ul{color:var(--muted);padding-left:20px}
+  .ai-band li{margin:8px 0}
+  .faq details{border-bottom:1px solid var(--border);padding:20px 0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+  .faq p{color:var(--muted)}
+  footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font-size:.95rem}
+  .sig{color:var(--gold)}
+  @media (max-width:640px){ nav a{margin-left:16px} section{padding:64px 0} .ai-band{padding:32px 24px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">SHEPHERD <span>CREATIVE</span></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://calendar.app.google/E6C9muHozYvzZ7WV8" style="padding:10px 20px;margin-left:26px">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Website design &amp; development</p>
+      <h1>Your website has five seconds. <em>Make them count.</em></h1>
+      <p class="lead">I design and build websites for founders, coaches and consultants that turn visitors into enquiries: clear offers, fast pages, and a booking path nobody has to hunt for.</p>
+      <div class="actions">
+        <a class="btn" href="https://calendar.app.google/E6C9muHozYvzZ7WV8">Book a free call</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <p class="lead" style="margin-top:28px;font-size:1rem">Questions first? Use the AI assistant on this page. It answers from the services below, on your own AI account, through TensorPass AI Connect.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Everything a growing practice needs online</h2>
+      <div class="grid">
+        <article class="card"><p class="tag">Websites</p><h3>Website design &amp; development</h3>
+          <p>Custom sites on Webflow, WordPress or Shopify, designed around one job: getting the right visitor to enquire or book.</p></article>
+        <article class="card"><p class="tag">Ecommerce</p><h3>Shopify stores</h3>
+          <p>Product pages and store builds that make buying feel effortless, from first click to checkout.</p></article>
+        <article class="card"><p class="tag">Systems</p><h3>CRM &amp; automation</h3>
+          <p>Enquiry pipelines, follow-up automations and dashboards, so no lead sits unanswered in an inbox.</p></article>
+        <article class="card"><p class="tag">Brand</p><h3>Brand &amp; LinkedIn design</h3>
+          <p>Logos, brand kits and LinkedIn banners and profile design that match the quality of the work behind them.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Live portfolio</h2>
+      <div class="grid">
+        <article class="card"><p class="tag">Web design</p><h3>Shepherd Creative portfolio</h3>
+          <p>Website design work and case studies.</p>
+          <p style="margin-top:14px"><a href="https://shepherdcreative.shepherdcreatives.workers.dev/">View portfolio →</a></p></article>
+        <article class="card"><p class="tag">CRM</p><h3>CRM &amp; digital systems</h3>
+          <p>Pipelines, automations and operations systems.</p>
+          <p style="margin-top:14px"><a href="https://crmportfoliowebsite.shepherdcreatives.workers.dev/">View CRM work →</a></p></article>
+        <article class="card"><p class="tag">Interiors</p><h3>Shepherd Interiors</h3>
+          <p>An immersive interior-design site with scroll-driven animation.</p>
+          <p style="margin-top:14px"><a href="https://shepherd-interiors-site.vercel.app/">View interiors site →</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>From first call to launch</h2>
+      <div class="steps">
+        <div class="step"><h3>Call</h3><p>We talk through your offer, your audience and what the site must make happen.</p></div>
+        <div class="step"><h3>Design</h3><p>You see the design direction early and shape it with direct feedback rounds.</p></div>
+        <div class="step"><h3>Build</h3><p>The site is built fast, responsive and easy for you to update.</p></div>
+        <div class="step"><h3>Launch</h3><p>We go live, check every enquiry path, and hand over with a walkthrough.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ai-band">
+        <p class="eyebrow">Powered by TensorPass AI Connect</p>
+        <h2>Ask the site, not a contact form</h2>
+        <p class="lead">The chat on this page runs through TensorPass AI Connect. Design decisions behind it:</p>
+        <ul>
+          <li><strong>Popup, not a page takeover:</strong> help is one tap away and never blocks the booking path.</li>
+          <li><strong>Answers grounded in this page:</strong> the assistant searches the real service list through a tool before answering, so it cannot invent offers.</li>
+          <li><strong>On-brand:</strong> the chat inherits the black and gold identity through the documented <code>--aic-*</code> theme tokens.</li>
+          <li><strong>Visitor's own AI account:</strong> answers run on the visitor's ChatGPT, Claude or Gemini plan via AI Wallet, so the site holds no provider key and pays nothing per answer.</li>
+        </ul>
+        <p class="lead" style="font-size:1rem">Try asking: “Which service fits a coach who needs more booked calls?”</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <details><summary>Who is this for?</summary>
+        <p>Founders, coaches, consultants and service businesses in the USA, UK and UAE whose website should be bringing in enquiries, not just existing.</p></details>
+      <details><summary>What platforms do you build on?</summary>
+        <p>Webflow, WordPress and Shopify, chosen around your goals and how you want to manage the site after launch.</p></details>
+      <details><summary>How do we start?</summary>
+        <p>Book a call. We look at your current site together, agree the outcome, and you get a clear plan before anything is built.</p></details>
+      <details><summary>How does the AI assistant on this page work?</summary>
+        <p>It is TensorPass AI Connect: a web component that answers using your own AI account through AI Wallet. This site never sees your credentials.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="text-align:center">
+      <h2>Ready for a website that works as hard as you do?</h2>
+      <p class="lead" style="margin:0 auto 32px">Book a call and we will map your next site in one conversation.</p>
+      <a class="btn" href="https://calendar.app.google/E6C9muHozYvzZ7WV8">Book your call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Shepherd Creative — website design, development and brand design by Emmanuel Ayomide, Lagos, working with clients in the USA, UK and UAE.</p>
+    <p class="sig">Designed &amp; built by Shepherd Creative · AI chat by TensorPass AI Connect</p>
+  </div>
+</footer>
+
+<!-- TensorPass AI Connect: one element + one script tag.
+     Replace data-site-key with your public tpk_ key from https://plan.tensorpass.app/sites -->
+<aiconnect-chat variant="popup" data-aic-theme="dark"
+  system="You are the assistant for Shepherd Creative, a website design and development studio by Emmanuel Ayomide. Answer questions about the services, portfolio and booking process. Use the search_services tool before recommending a service. Never invent prices, results or testimonials. For pricing or project specifics, invite the visitor to book a call at https://calendar.app.google/E6C9muHozYvzZ7WV8 . Keep answers short and helpful."></aiconnect-chat>
+
+<script>
+  // Ground the chat in the real service list: a static-site tool, no MCP server needed.
+  var SERVICES = [
+    { name: "Website design and development", platform: "Webflow, WordPress, Shopify",
+      detail: "Custom websites designed to turn visitors into enquiries and booked calls.",
+      link: "https://shepherdcreative.shepherdcreatives.workers.dev/" },
+    { name: "Shopify stores", platform: "Shopify",
+      detail: "Ecommerce builds and product pages that make buying effortless.",
+      link: "https://shepherdcreative.shepherdcreatives.workers.dev/" },
+    { name: "CRM and automation", platform: "CRM systems",
+      detail: "Enquiry pipelines, follow-up automations and dashboards so no lead goes unanswered.",
+      link: "https://crmportfoliowebsite.shepherdcreatives.workers.dev/" },
+    { name: "Brand and LinkedIn design", platform: "Brand design",
+      detail: "Logos, brand kits, LinkedIn banners and profile design.",
+      link: "https://shepherdcreative.shepherdcreatives.workers.dev/" },
+    { name: "Interior design websites", platform: "Web design",
+      detail: "Immersive, animation-led sites for design-led businesses.",
+      link: "https://shepherd-interiors-site.vercel.app/" },
+    { name: "Book a call", platform: "Consultation",
+      detail: "Free introductory call to map your website project.",
+      link: "https://calendar.app.google/E6C9muHozYvzZ7WV8" }
+  ];
+  document.querySelector('aiconnect-chat').tools = {
+    listTools: function () {
+      return Promise.resolve([{
+        name: 'search_services',
+        description: 'Search Shepherd Creative services, portfolio links and the booking link. Use before recommending a service.',
+        inputSchema: {
+          type: 'object',
+          properties: { query: { type: 'string', description: 'Words describing what the visitor needs' } },
+          required: ['query']
+        }
+      }]);
+    },
+    callTool: function (name, args) {
+      if (name !== 'search_services') { throw new Error('Unknown tool ' + name); }
+      var q = String((args && args.query) || '').toLowerCase();
+      var hits = SERVICES.filter(function (s) {
+        return (s.name + ' ' + s.platform + ' ' + s.detail).toLowerCase().indexOf(q) !== -1 ||
+          q.split(/\s+/).some(function (w) {
+            return w.length > 3 && (s.name + ' ' + s.detail).toLowerCase().indexOf(w) !== -1;
+          });
+      });
+      return Promise.resolve(JSON.stringify(hits.length ? hits : SERVICES));
+    }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+  data-site-key="tpk_REPLACE_WITH_YOUR_SITE_KEY" defer></script>
+
+</body>
+</html>
